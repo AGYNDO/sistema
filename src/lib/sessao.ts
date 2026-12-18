@@ -10,11 +10,12 @@ export const sessao = cache(async () => {
   const supabase = await supabaseServidor();
   const { data } = await supabase.auth.getUser();
   if (!data.user) redirect("/login");
-  const { data: perfil } = await supabase
+  const { data: perfil, error } = await supabase
     .from("perfis")
     .select("id, nome, cargo, papel, trocar_senha, ativo")
     .eq("id", data.user.id)
     .maybeSingle();
+  if (error) redirect("/login?erro=" + encodeURIComponent(`Erro ao ler o perfil (${error.code ?? "?"}): ${error.message}`));
   if (!perfil || !perfil.ativo) redirect("/login?erro=sem-perfil");
   return { supabase, perfil: perfil as Perfil & { ativo: boolean }, admin: perfil.papel === "admin" };
 });
