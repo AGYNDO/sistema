@@ -5,6 +5,15 @@ export const metadata: Metadata = {
   title: "Painel AGYNDO",
   description: "Sistema de gestão da AGYNDO – Associação Goiana de Desenvolvimento",
   robots: { index: false, follow: false },
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icone-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icone-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
