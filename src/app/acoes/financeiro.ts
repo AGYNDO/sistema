@@ -10,8 +10,10 @@ export async function salvarReceita(f: FormData) {
   const { supabase } = await exigirAdmin();
   const contribuicao = f.get("contribuicao") === "1";
   const volta = contribuicao ? "/associados/nova" : "/receitas/nova";
-  const valor = dinheiro(f, "valor");
-  if (!valor || valor <= 0) falha(volta, "Informe o valor.");
+  // Doação em bens sem valor conhecido pode ficar com valor 0 (só registra a doação).
+  const bens = !contribuicao && txt(f, "fonte") === "Doação em bens";
+  const valor = dinheiro(f, "valor") ?? (bens ? 0 : null);
+  if (valor === null || valor < 0 || (valor === 0 && !bens)) falha(volta, "Informe o valor.");
   let comprovante: string | null = null;
   try {
     comprovante = await enviarArquivo(supabase, "financeiro", "receitas", f.get("comprovante"));
