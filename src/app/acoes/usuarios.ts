@@ -5,6 +5,9 @@ import { redirect } from "next/navigation";
 import { exigirAdmin } from "@/lib/sessao";
 import { supabaseAdminAuth } from "@/lib/supabase/admin";
 import { dinheiro, erroBanco, falha, int, sucesso, txt } from "@/lib/form";
+import { NOME_PAPEL } from "@/lib/constantes";
+
+const papelValido = (p: string | null | undefined) => !!p && p in NOME_PAPEL;
 
 const senhaProvisoria = () => {
   const c = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
@@ -16,8 +19,8 @@ export async function criarUsuario(f: FormData) {
   const email = txt(f, "email")?.toLowerCase();
   const nome = txt(f, "nome");
   const papel = txt(f, "papel");
-  if (!email || !nome || (papel !== "diretoria" && papel !== "conselho_fiscal"))
-    falha("/usuarios", "Preencha nome, e-mail e perfil (Diretoria ou Conselho Fiscal).");
+  if (!email || !nome || !papelValido(papel))
+    falha("/usuarios", "Preencha nome, e-mail e perfil.");
   const senha = senhaProvisoria();
   const auth = supabaseAdminAuth();
   const { data, error } = await auth.createUser({ email: email!, password: senha, email_confirm: true });
@@ -50,7 +53,7 @@ export async function alterarUsuario(f: FormData) {
   const id = txt(f, "id")!;
   if (id === perfil.id) falha("/usuarios", "O Administrador não pode mudar o próprio perfil por aqui.");
   const papel = txt(f, "papel");
-  if (papel !== "diretoria" && papel !== "conselho_fiscal") falha("/usuarios", "Perfil inválido.");
+  if (!papelValido(papel)) falha("/usuarios", "Perfil inválido.");
   const { error } = await supabase.from("perfis").update({
     nome: txt(f, "nome"), cargo: txt(f, "cargo") ?? "", papel, ativo: f.get("ativo") === "sim",
   }).eq("id", id);

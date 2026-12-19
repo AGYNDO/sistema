@@ -1,9 +1,10 @@
-export type Papel = "admin" | "diretoria" | "conselho_fiscal";
+export type Papel = "admin" | "diretoria" | "conselho_fiscal" | "membro";
 
 export const NOME_PAPEL: Record<Papel, string> = {
   admin: "Administrador",
   diretoria: "Diretoria",
   conselho_fiscal: "Conselho Fiscal",
+  membro: "Membro",
 };
 
 export const FONTES_RECEITA = [
