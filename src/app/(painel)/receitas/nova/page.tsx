@@ -20,8 +20,8 @@ export default async function NovaReceita({ searchParams }: { searchParams: Prom
           <div><label htmlFor="data">Data *</label><input id="data" name="data" type="date" defaultValue={hoje()} required /></div>
         </div>
         <label htmlFor="origem">Origem (doador ou descrição)</label><input id="origem" name="origem" placeholder="Ex.: Doação via PIX (CNPJ)" />
-        <label htmlFor="valor">Valor (R$) *</label><input id="valor" name="valor" inputMode="decimal" placeholder="Ex.: 150,00" required />
-        <p className="dica">Para doação em bens, informe o valor estimado.</p>
+        <label htmlFor="valor">Valor (R$) *</label><input id="valor" name="valor" inputMode="decimal" placeholder="Ex.: 150,00" />
+        <p className="dica">Para doação em bens, informe o valor estimado. Se não souber, deixe 0 e descreva os itens na observação.</p>
         <label htmlFor="comprovante">Comprovante (opcional)</label><input id="comprovante" name="comprovante" type="file" accept="application/pdf,image/*" />
         <label htmlFor="observacao">Observação</label><textarea id="observacao" name="observacao" />
         <div className="mact"><Link className="btn sec" href="/receitas">Cancelar</Link><BotaoSalvar /></div>
