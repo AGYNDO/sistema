@@ -5,6 +5,11 @@ import { BotaoSalvar } from "@/components/BotaoConfirmar";
 import { alterarUsuario, criarUsuario, novaSenhaProvisoria, salvarConfiguracoes } from "@/app/acoes/usuarios";
 import { brl } from "@/lib/formato";
 
+const OpcoesPerfil = () => (
+  <><option value="diretoria">Diretoria (só leitura)</option><option value="conselho_fiscal">Conselho Fiscal (só leitura)</option>
+    <option value="membro">Membro (só leitura)</option><option value="admin">Administrador (edita tudo)</option></>
+);
+
 type Busca = { ok?: string; erro?: string; nova_senha?: string; para?: string };
 
 export default async function Usuarios({ searchParams }: { searchParams: Promise<Busca> }) {
@@ -17,7 +22,7 @@ export default async function Usuarios({ searchParams }: { searchParams: Promise
   ]);
   return (
     <>
-      <Cabecalho titulo="Usuários e configurações" sub="Quem tem acesso ao sistema e com qual perfil. Só existe um Administrador; os demais perfis apenas leem." />
+      <Cabecalho titulo="Usuários e configurações" sub="Quem tem acesso ao sistema e com qual perfil. Administradores podem cadastrar e editar; os demais perfis apenas leem." />
       <Aviso busca={busca} />
       {busca.nova_senha && (
         <div className="aviso ok" role="status">
@@ -35,7 +40,7 @@ export default async function Usuarios({ searchParams }: { searchParams: Promise
                   <input type="hidden" name="id" value={u.id} />
                   <label>Nome<input name="nome" defaultValue={u.nome} required /></label>
                   <label>Cargo<input name="cargo" defaultValue={u.cargo} /></label>
-                  <label>Perfil<select name="papel" defaultValue={u.papel}><option value="diretoria">Diretoria</option><option value="conselho_fiscal">Conselho Fiscal</option></select></label>
+                  <label>Perfil<select name="papel" defaultValue={u.papel}><OpcoesPerfil /></select></label>
                   <label>Acesso<select name="ativo" defaultValue={u.ativo ? "sim" : "nao"}><option value="sim">Ativo</option><option value="nao">Desativado</option></select></label>
                   <div className="mact"><BotaoSalvar /></div>
                 </form>
@@ -47,7 +52,7 @@ export default async function Usuarios({ searchParams }: { searchParams: Promise
             <label htmlFor="email">E-mail *</label><input id="email" name="email" type="email" required />
             <div className="linha">
               <div><label htmlFor="cargo">Cargo</label><input id="cargo" name="cargo" placeholder="Ex.: Tesoureiro" /></div>
-              <div><label htmlFor="papel">Perfil *</label><select id="papel" name="papel"><option value="diretoria">Diretoria</option><option value="conselho_fiscal">Conselho Fiscal</option></select></div>
+              <div><label htmlFor="papel">Perfil *</label><select id="papel" name="papel"><OpcoesPerfil /></select></div>
             </div>
             <p className="dica">O sistema cria o login e mostra uma senha provisória para você repassar.</p>
             <div className="mact"><BotaoSalvar texto="Criar acesso" /></div>

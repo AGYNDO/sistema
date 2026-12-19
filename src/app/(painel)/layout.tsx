@@ -7,9 +7,10 @@ import { Menu } from "@/components/Menu";
 import { sair } from "../acoes/conta";
 
 const INFO = {
-  admin: "Administrador. Você vê tudo e é o único perfil que cria, edita e exclui registros e cadastra usuários. Cada alteração entra no histórico de auditoria.",
+  admin: "Administrador. Você vê tudo e pode criar, editar e excluir registros e cadastrar usuários. Cada alteração entra no histórico de auditoria com o seu nome.",
   diretoria: "Diretoria, somente leitura. Você vê todo o financeiro e os relatórios. Dos atendimentos, vê apenas números agregados, sem nomes, telefones ou endereços das mães e bebês (LGPD).",
   conselho_fiscal: "Conselho Fiscal, somente leitura. Foco no financeiro e nos relatórios. Dos atendimentos, vê apenas números agregados, sem dados pessoais das mães e bebês (LGPD).",
+  membro: "Membro, somente leitura. Você vê o financeiro e os relatórios. Dos atendimentos, vê apenas números agregados, sem dados pessoais das mães e bebês (LGPD).",
 };
 
 export default async function PainelLayout({ children }: { children: React.ReactNode }) {
