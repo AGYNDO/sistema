@@ -66,7 +66,8 @@ export default async function Entregas({ searchParams }: { searchParams: Promise
                 k: e.id,
                 c: [
                   data(e.data), e.tipo,
-                  f ? <Link key="f" href={`/familias/${f.id}`}>{f.nome_mae}</Link> : <span key="f" className="mut">Coletiva ({e.quantidade})</span>,
+                  f ? <Link key="f" href={`/familias/${f.id}`}>{f.nome_mae}</Link>
+                    : <span key="f" className="mut">{e.termo_id ? `Pelo termo institucional (${e.quantidade})` : `Coletiva (${e.quantidade})`}</span>,
                   <span key="i">{e.quantidade > 1 && e.familia_id ? `${e.quantidade} × ` : ""}{e.itens}<br /><span className="mut">{e.local}</span></span>,
                   e.termo_path ? <LinkArquivo key="t" b="atendimentos" p={e.termo_path}><Pill t="Assinado" /></LinkArquivo>
                     : e.termo_status === "Pendente" ? (
