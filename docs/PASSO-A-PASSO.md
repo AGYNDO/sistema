@@ -72,5 +72,5 @@ Depois, se quiser um endereço próprio como `painel.agyndo.org.br`, é só adic
 
 - **Esqueceram a senha?** Em *Usuários e configurações* → *Gerenciar* → *Gerar nova senha provisória*.
 - **Alguém saiu da Diretoria?** *Gerenciar* → Acesso: *Desativado*. O histórico dessa pessoa continua guardado.
-- **Custa algo?** Supabase Free e Vercel Hobby são gratuitos para o tamanho da AGYNDO (até 500 MB de banco e 1 GB de arquivos no Supabase). O Supabase pausa projetos gratuitos sem uso por 7 dias: basta entrar no sistema pelo menos uma vez por semana, ou reativar no painel do Supabase.
+- **Custa algo?** Supabase Free e Vercel Hobby são gratuitos para o tamanho da AGYNDO (até 500 MB de banco e 1 GB de arquivos no Supabase). O Supabase pausa projetos gratuitos com pouco uso em 7 dias. Para evitar isso, o próprio sistema consulta o banco quatro vezes por dia (`vercel.json`). Isso reduz muito o risco, mas o Supabase não dá garantia no plano gratuito. Se pausar, entre no painel do Supabase e clique em **Resume project**; os dados continuam lá.
 - **Backup:** o plano gratuito do Supabase não guarda cópias diárias para restaurar. Recomenda-se exportar os dados mensalmente (em breve o sistema terá um botão de exportação).

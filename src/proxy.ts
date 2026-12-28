@@ -1,7 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLICAS = ["/login"];
+// /manter-ativo é chamada pela Vercel, sem login, e não devolve dados.
+const PUBLICAS = ["/login", "/manter-ativo"];
 
 export async function proxy(request: NextRequest) {
   request.headers.set("x-caminho", request.nextUrl.pathname);

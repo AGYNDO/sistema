@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    { "path": "/manter-ativo", "schedule": "0 3 * * *" },
+    { "path": "/manter-ativo", "schedule": "0 9 * * *" },
+    { "path": "/manter-ativo", "schedule": "0 15 * * *" },
+    { "path": "/manter-ativo", "schedule": "0 21 * * *" }
+  ]
+}
